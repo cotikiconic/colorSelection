@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Bottle Color Picker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+
+
+<div class="container-main d-flex align-items-center justify-content-center min-vh-100">
+    <div class="card card-with-bottles p-5">
+        <h1 class="text-center title spacing-text mb-5">Ведьминская лавка</h1>
+
+
+        <div class="container-for-bottles" id="containerBottles">
+
+            <div class="card-bottle" data-index="0">
+                <div class="container-bottle-image">
+                    <i class="fa-solid fa-skull bottle-icon"></i>
+                    <img src="img/bottle.png" alt="bottle" class="bottle-image" draggable="false">
+                    <div class="background-bottle" id="back-0"></div>
+                </div>
+                <div class="label-bottle">
+                    <div class="bottle-lock" data-index="0">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </div>
+                    <div class="color-code" id="color-0" title="Нажмите чтобы скопировать">#FFFFFFFF</div>
+                </div>
+            </div>
+
+            <div class="card-bottle" data-index="1">
+                <div class="container-bottle-image">
+                    <img src="img/bottle.png" alt="bottle" class="bottle-image" draggable="false">
+                    <div class="background-bottle" id="back-1"></div>
+                </div>
+                <div class="label-bottle">
+                    <div class="bottle-lock" data-index="1">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </div>
+                    <div class="color-code" id="color-1" title="Нажмите чтобы скопировать">#FFFFFFFF</div>
+                </div>
+            </div>
+
+            <div class="card-bottle" data-index="2">
+                <div class="container-bottle-image">
+                    <i class="fa-solid fa-ghost bottle-icon-up-down"></i>
+                    <img src="img/bottle.png" alt="bottle" class="bottle-image" draggable="false">
+                    <div class="background-bottle" id="back-2"></div>
+                </div>
+                <div class="label-bottle">
+                    <div class="bottle-lock" data-index="2">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </div>
+                    <div class="color-code" id="color-2" title="Нажмите чтобы скопировать">#FFFFFFFF</div>
+                </div>
+            </div>
+
+            <div class="card-bottle" data-index="3">
+                <div class="container-bottle-image">
+                    <img src="img/bottle.png" alt="bottle" class="bottle-image" draggable="false">
+                    <div class="background-bottle" id="back-3"></div>
+                </div>
+                <div class="label-bottle">
+                    <div class="bottle-lock" data-index="3">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </div>
+                    <div class="color-code" id="color-3" title="Нажмите чтобы скопировать">#FFFFFFFF</div>
+                </div>
+            </div>
+
+            <div class="card-bottle" data-index="4">
+                <div class="container-bottle-image">
+                    <i class="fa-solid fa-bone bottle-icon-rotation"></i>
+                    <img src="img/bottle.png" alt="bottle" class="bottle-image" draggable="false">
+                    <div class="background-bottle" id="back-4"></div>
+                </div>
+                <div class="label-bottle">
+                    <div class="bottle-lock" data-index="4">
+                        <i class="fa-solid fa-lock-open"></i>
+                    </div>
+                    <div class="color-code" id="color-4">#FFFFFFFF</div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="hint-text text-center mt-5">
+            <span><i class="fa-regular fa-keyboard me-1"></i> Пробел — изменить все цвета</span>
+            <span class="mx-3">|</span>
+            <span><i class="fa-regular fa-hand-pointer me-1"></i> Клик по бутылке — изменить её цвет</span>
+            <span class="mx-3">|</span>
+            <span><i class="fa-solid fa-lock me-1"></i> Замок — блокировка</span>
+            <span class="mx-3">|</span>
+            <span><i class="fa-regular fa-copy me-1"></i> Клик по коду — копировать</span>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

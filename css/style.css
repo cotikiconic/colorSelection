@@ -1,0 +1,344 @@
+:root{
+    --color-dark-background: rgba(0, 0, 0, 0.4);
+    --color-light-background: rgba(255, 255, 255, 0.1);
+    --color-light-background-hover: rgba(255, 255, 255, 0.2);
+
+    --color-white-translucent: rgba(255, 255, 255, 0.7);
+    --color-white: #FFFFFFFF;
+    --color-black: #000000;
+}
+
+
+
+
+/* -------- основное -------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+
+    background-image: url("../img/photo.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+}
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--color-dark-background);
+    backdrop-filter: blur(4px);
+    z-index: 0;
+}
+
+
+
+
+/* -------- текст -------- */
+.title{
+    font-weight: 700;
+    color: var(--color-white);
+}
+.spacing-text{
+    letter-spacing: 5px;
+}
+.hint-text {
+    color: var(--color-white-translucent);
+    font-size: 15px;
+    padding-top: 20px;
+}
+
+.hint-text span {
+    display: inline-block;
+}
+
+.hint-text i {
+    color: var(--color-white-translucent);
+}
+
+
+
+/* ------------------------------------------------ элементы ------------------------------------------------ */
+
+/* -------- контейнеры и карточки -------- */
+.container-main {
+    position: relative;
+    z-index: 1;
+}
+.card-with-bottles{
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+
+    background: var(--color-dark-background);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 3px dashed var(--color-white-translucent);
+    border-radius: 5px;
+}
+.container-for-bottles {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+.card-bottle {
+    flex: 0 0 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--color-light-background);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.card-bottle:hover {
+    background: var(--color-light-background-hover);
+}
+
+/* -------- картинка -------- */
+.container-bottle-image {
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 25px;
+
+}
+.bottle-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    border-radius: 10px;
+}
+.background-bottle {
+    position: absolute;
+    width: 95%;
+    height: 95%;
+    z-index: 1;
+    transition: background-color 0.5s ease;
+}
+
+/* -------- иконка статическая -------- */
+.bottle-icon {
+    position: absolute;
+    z-index: 3;
+
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(20deg);
+
+    font-size: 30px;
+    color: var(--color-white-translucent);
+
+    will-change: transform;
+}
+@keyframes rotationIncline {
+    from {
+        transform: translate(-50%, -50%) rotate(20deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(365deg);
+    }
+}
+.bottle-icon:hover {
+    animation: rotationIncline 6s linear infinite;
+    color: white;
+}
+@media (max-width: 768px) {
+    .bottle-icon {
+        font-size: 30px;
+    }
+}
+/* -------- иконка вращаюшаяся -------- */
+.bottle-icon-rotation {
+    position: absolute;
+    z-index: 3;
+
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: 30px;
+    color: var(--color-white-translucent);
+
+    will-change: transform;
+    animation: rotation 10s linear infinite;
+}
+.bottle-icon-rotation:hover {
+    animation-play-state: paused;
+    color: white;
+}
+@keyframes rotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+@media (max-width: 768px) {
+    .bottle-icon-rotation {
+        font-size: 30px;
+    }
+}
+/* -------- иконка вверх-вниз -------- */
+.bottle-icon-up-down {
+    position: absolute;
+    z-index: 3;
+
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    font-size: 40px;
+    color: var(--color-white-translucent);
+
+    will-change: transform;
+    animation: move-up-and-down 2s linear infinite;
+}
+.bottle-icon-up-down:hover {
+    animation-play-state: paused;
+    color: white;
+}
+@keyframes move-up-and-down {
+    0% {
+        transform: translate(-50%, -50%);
+    }
+    50% {
+        transform: translate(-50%, -65%);
+    }
+    100% {
+        transform: translate(-50%, -50%);
+    }
+}
+/* -------- подпись -------- */
+.label-bottle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* -------- замочек -------- */
+.bottle-lock {
+    width: 40px;
+    height: 40px;
+    background: var(--color-light-background-hover);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+.bottle-lock:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+.bottle-lock.locked {
+    background: rgba(0, 0, 0, 0.3);
+    color: var(--color-white);
+}
+
+.bottle-lock.locked:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(1.1);
+}
+
+/* -------- код цвета -------- */
+.color-code {
+    font-size: 14px;
+    color: white;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid var(--color-light-background-hover);
+    flex: 1;
+    text-align: center;
+    font-weight: 600;
+}
+.color-code:hover {
+    background: var(--color-light-background-hover);
+    transform: scale(1.05);
+}
+
+
+
+/* ------------------------------------------------ адаптация ------------------------------------------------ */
+
+@media (max-width: 1200px) {
+    .bottle-wrapper {
+        flex: 0 1 180px;
+    }
+
+    .bottle-image-container {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+@media (max-width: 992px) {
+    .bottle-card {
+        padding: 30px !important;
+    }
+
+    .bottle-wrapper {
+        flex: 0 1 160px;
+    }
+
+    .bottle-image-container {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 2rem;
+    }
+
+    .bottles-container {
+        gap: 15px;
+    }
+
+    .bottle-wrapper {
+        flex: 0 1 140px;
+        padding: 15px 10px;
+    }
+
+    .bottle-image-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .hint-text span {
+        display: block;
+        margin: 8px 0 !important;
+    }
+
+    .hint-text .mx-3 {
+        display: none;
+    }
+}
