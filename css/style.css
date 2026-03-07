@@ -151,7 +151,7 @@ body::before {
         transform: translate(-50%, -50%) rotate(20deg);
     }
     to {
-        transform: translate(-50%, -50%) rotate(365deg);
+        transform: translate(-50%, -50%) rotate(380deg);
     }
 }
 .bottle-icon:hover {
